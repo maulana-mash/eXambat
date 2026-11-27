@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_canvas">#FAF9F6</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_chrome">#EFECE6</color>
+    <color name="border_hairline">#DDD8CE</color>
+
+    <color name="ink_primary">#18181B</color>
+    <color name="ink_secondary">#52525B</color>
+    <color name="ink_white">#FFFFFF</color>
+
+    <color name="brand_charcoal">#18181B</color>
+    <color name="brand_charcoal_soft">#27272A</color>
+    <color name="accent_terracotta">#C2410C</color>
+    <color name="accent_terracotta_bright">#F97316</color>
+    <color name="accent_terracotta_soft">#FFF7ED</color>
+    <color name="success_emerald">#15803D</color>
+    <color name="success_emerald_soft">#F0FDF4</color>
+    <color name="danger_red">#B91C1C</color>
+    <color name="danger_soft">#FEF2F2</color>
+    <color name="warning_amber">#92400E</color>
+    <color name="warning_soft">#FFFBEB</color>
+</resources>

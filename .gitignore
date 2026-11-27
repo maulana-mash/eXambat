@@ -1,0 +1,45 @@
+# Rust / Cargo
+target/
+**/target/
+.cargo/config.toml
+
+# Node / Frontend (Desktop Tauri)
+node_modules/
+**/node_modules/
+desktop/dist/
+dist/
+*.log
+npm-debug.log*
+
+# Android / Gradle
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+.gradle/
+.kotlin/
+build/
+**/build/
+*.iml
+.idea/
+
+# Release binaries (upload via GitHub Releases)
+dist-release/
+*.exe
+*.msi
+*.apk
+*.apks
+*.aab
+
+# Local tooling & AI artifacts
+.impeccable/
+**/hook*.cache.json
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.env
+.env*.local

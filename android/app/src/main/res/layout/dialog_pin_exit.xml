@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvPinDialogHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Masukkan PIN Keluar dari guru atau pindai QR Keluar Offline di layar laptop guru."
+        android:textColor="@color/ink_secondary"
+        android:textSize="13.5sp" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="PIN Keluar (4 sampai 8 digit)">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etOfflinePin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="numberPassword"
+            android:maxLength="8"
+            android:minHeight="48dp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView
+        android:id="@+id/tvPinError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/danger_red"
+        android:textSize="12.5sp"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/layoutExitScannerBox"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginTop="12dp"
+        android:background="#111827"
+        android:visibility="gone">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/exitCameraPreview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <View
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_scanner_frame" />
+    </FrameLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnScanExitQr"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:text="Pindai QR Keluar Guru"
+        app:cornerRadius="8dp" />
+</LinearLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">eXambat</string>
+    <string name="app_subtitle">eXam Browser &amp; Assessment Tool</string>
+    <string name="splash_status">Menyiapkan peramban aman dan mesin Rust...</string>
+    <string name="entry_title">Pindai QR Ujian</string>
+    <string name="entry_subtitle">Arahkan kamera ke QR Sesi di layar guru, atau masukkan tautan web secara manual.</string>
+    <string name="entry_manual_label">Tautan Google Form atau Web</string>
+    <string name="entry_manual_hint">https://docs.google.com/forms/...</string>
+    <string name="entry_continue">Lanjut ke Identitas</string>
+    <string name="identity_title">Identitas Peserta</string>
+    <string name="identity_name_label">Nama Lengkap</string>
+    <string name="identity_absen_label">Nomor Absen</string>
+    <string name="identity_start">Mulai Kerjakan</string>
+    <string name="exam_reload">Muat Ulang</string>
+    <string name="exam_request_exit">Izin Keluar</string>
+    <string name="exam_finish_exit">Selesai dan Keluar</string>
+    <string name="scanner_turn_off_camera">Matikan kamera</string>
+    <string name="scanner_turn_on_camera">Nyalakan kamera</string>
+    <string name="scanner_turn_on_torch">Nyalakan senter</string>
+    <string name="scanner_turn_off_torch">Matikan senter</string>
+</resources>

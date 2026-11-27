@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvExitSheetDesc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Pilih jalur izin keluar dari sesi ujian bersama guru."
+        android:textColor="@color/ink_secondary"
+        android:textSize="13.5sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnOptRequestLan"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="14dp"
+        android:text="Minta Izin Guru via Wi-Fi LAN"
+        app:backgroundTint="@color/success_emerald"
+        app:cornerRadius="10dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnOptScanQrOrPin"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="10dp"
+        android:text="Pindai QR Keluar / Input PIN Offline"
+        android:textColor="@color/ink_primary"
+        app:cornerRadius="10dp"
+        app:strokeColor="@color/border_hairline" />
+</LinearLayout>

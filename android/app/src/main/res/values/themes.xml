@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CbtGuard" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_charcoal</item>
+        <item name="colorOnPrimary">@color/ink_white</item>
+        <item name="colorSecondary">@color/accent_terracotta</item>
+        <item name="colorOnSecondary">@color/ink_white</item>
+        <item name="colorError">@color/danger_red</item>
+        <item name="android:colorBackground">@color/bg_canvas</item>
+        <item name="colorSurface">@color/bg_surface</item>
+        <item name="android:statusBarColor">@color/brand_charcoal</item>
+        <item name="android:navigationBarColor">@color/bg_surface</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

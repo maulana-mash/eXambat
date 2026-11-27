@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eXambat</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Native Browser Chrome -->
+    <header id="browserChrome" class="browser-chrome">
+      <div class="tab-strip" role="tablist" aria-label="Tab Browser Guru">
+        <div class="brand-mark" aria-label="eXambat">
+          <svg class="icon-brand" viewBox="0 0 120 120" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ex-sw-top" x1="12%" y1="88%" x2="90%" y2="24%">
+                <stop offset="0%" stop-color="#EA580C" />
+                <stop offset="100%" stop-color="#FDBA74" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="116" height="116" rx="26" fill="#18181B" />
+            <path d="M44 21h27l18 18v44c0 8.5-6.5 15-15 15H46c-8.5 0-15-6.5-15-15V36c0-8.5 6.5-15 13-15z" fill="#FAF9F6" />
+            <path d="M71 21v12.5c0 3 2.5 5.5 5.5 5.5H89L71 21z" fill="#EA580C" />
+            <g transform="skewX(-6)">
+              <rect x="43" y="37" width="17" height="16" rx="4" fill="#EA580C" stroke="#27272A" stroke-width="3.2" />
+              <path d="M47.5 45.2l3.4 3.4 6.2-6.6" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="44.5" y="58" width="14.5" height="12.5" rx="3.5" fill="none" stroke="#27272A" stroke-width="3.2" />
+              <rect x="46" y="75.5" width="13.5" height="11.5" rx="3.2" fill="none" stroke="#27272A" stroke-width="3.2" />
+            </g>
+            <rect x="61" y="44" width="21" height="5.4" rx="2.7" fill="#27272A" />
+            <rect x="60" y="61.5" width="22" height="5.4" rx="2.7" fill="#27272A" />
+            <rect x="59" y="78.5" width="19" height="5.4" rx="2.7" fill="#27272A" />
+            <path d="M30 61C12 73 14 96 39 99c28 3 62-17 69-42 5-16-3-26-18-27 10 5 13 14 8 25-7 17-34 33-57 33-18 0-22-11-11-27z" fill="url(#ex-sw-top)" />
+          </svg>
+          <span class="brand-name">e<span class="brand-x">X</span>ambat</span>
+        </div>
+
+        <!-- Chrome-style auto-shrinking tab row + trailing '+' button right next to last tab -->
+        <div class="chrome-tabs-row">
+          <div id="tabsContainer" class="tabs-container"></div>
+          <button id="btnNewTab" type="button" class="icon-btn tab-add-btn" aria-label="Tab baru (Ctrl+T)" title="Tab baru (Ctrl+T)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-toolbar" aria-label="Navigasi Browser dan Kontrol Konsol">
+        <div class="nav-group">
+          <button id="btnBack" type="button" class="icon-btn" aria-label="Halaman sebelumnya" title="Kembali">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button id="btnForward" type="button" class="icon-btn" aria-label="Halaman berikutnya" title="Maju">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button id="btnReload" type="button" class="icon-btn" aria-label="Muat ulang halaman (Ctrl+R)" title="Muat ulang (Ctrl+R)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
+          </button>
+          <button id="btnHome" type="button" class="icon-btn" aria-label="Beranda eXambat" title="Beranda Guru">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+              <path d="M9.5 21v-6h5v6" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="omniboxForm" class="omnibox-form" role="search">
+          <button id="btnSiteInfo" type="button" class="omnibox-info-btn" aria-label="Informasi situs aktif" aria-expanded="false" aria-controls="siteInfoBar" title="Lihat informasi halaman dan koneksi">
+            <svg id="iconSiteLock" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <svg id="iconSiteInternal" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 16v-4M12 8h.01" />
+            </svg>
+          </button>
+          <label for="omniboxInput" class="sr-only">Alamat situs web atau kata kunci pencarian</label>
+          <input
+            id="omniboxInput"
+            type="text"
+            class="omnibox-input"
+            placeholder="Ketik alamat Google Form, web kuis, atau cari di Google (Ctrl+L)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="btnBookmarkStar" type="button" class="omnibox-star-btn" aria-label="Simpan halaman ini ke Bookmark (Ctrl+D)" aria-pressed="false" title="Simpan ke Bookmark (Ctrl+D)" disabled>
+            <svg id="iconStarOutline" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5" />
+            </svg>
+            <svg id="iconStarFilled" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5" />
+            </svg>
+          </button>
+          <button type="submit" class="omnibox-go-btn" aria-label="Buka alamat">Buka</button>
+        </form>
+
+        <div class="toolbar-actions">
+          <button id="btnUseCurrentUrl" type="button" class="btn btn-secondary btn-compact" title="Salin alamat tab aktif ke formulir sesi ujian" disabled>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="2.5" height="2.5" fill="currentColor" stroke="none" />
+              <rect x="18.5" y="14" width="2.5" height="2.5" fill="currentColor" stroke="none" />
+              <rect x="14" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none" />
+              <rect x="18.5" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Jadikan Link Ujian</span>
+          </button>
+
+          <button id="btnToggleSidebar" type="button" class="icon-btn" aria-label="Tampilkan atau sembunyikan panel kontrol ujian" aria-expanded="true" title="Panel Kontrol Ujian">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M15 4v16" />
+            </svg>
+          </button>
+
+          <button id="btnBrowserMenu" type="button" class="icon-btn" aria-label="Menu dan setelan browser" aria-expanded="false" aria-controls="browserMenuPopover" title="Menu dan Setelan eXambat">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5" r="1.8" />
+              <circle cx="12" cy="12" r="1.8" />
+              <circle cx="12" cy="19" r="1.8" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Chrome-style Bookmarks Bar (Ctrl+Shift+B) -->
+      <div id="bookmarksBar" class="bookmarks-bar" role="region" aria-label="Bilah Bookmark">
+        <div id="bookmarksBarList" class="bookmarks-bar-list"></div>
+        <span id="bookmarksBarEmpty" class="bookmarks-bar-empty" hidden>Klik ikon bintang di kolom alamat (Ctrl+D) untuk menyimpan soal favorit di sini.</span>
+      </div>
+
+      <!-- Chrome-style Expandable Site Info Strip -->
+      <div id="siteInfoBar" class="site-info-bar" role="region" aria-label="Detail Informasi Halaman" hidden>
+        <div class="site-info-main">
+          <strong id="siteInfoSecurity" class="site-info-badge">Halaman Internal eXambat</strong>
+          <span id="siteInfoTitle" class="site-info-title">Beranda Guru</span>
+          <span id="siteInfoUrl" class="site-info-url mono">cbt://home</span>
+        </div>
+        <div class="site-info-actions">
+          <button id="btnCopySiteUrl" type="button" class="btn btn-secondary btn-compact">Salin URL</button>
+          <button id="btnCloseSiteInfo" type="button" class="icon-btn" aria-label="Tutup informasi halaman">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chrome 3-Dot Quick Menu Popover -->
+    <div id="browserMenuPopover" class="browser-menu-popover" role="menu" aria-label="Menu Cepat Browser" hidden>
+      <button id="menuNewTab" type="button" class="menu-item" role="menuitem">
+        <span class="menu-item-left">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Tab Baru</span>
+        </span>
+        <span class="menu-shortcut mono">Ctrl+T</span>
+      </button>
+
+      <button id="menuOpenHistory" type="button" class="menu-item" role="menuitem">
+        <span class="menu-item-left">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span>Riwayat Penjelajahan</span>
+        </span>
+        <span class="menu-shortcut mono">Ctrl+H</span>
+      </button>
+
+      <button id="menuToggleBookmarksBar" type="button" class="menu-item" role="menuitem">
+        <span class="menu-item-left">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5" />
+          </svg>
+          <span>Bilah Bookmark</span>
+        </span>
+        <span id="menuBookmarksStatus" class="menu-shortcut">Aktif</span>
+      </button>
+
+      <button id="menuOpenDownloads" type="button" class="menu-item" role="menuitem">
+        <span class="menu-item-left">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12M7 10l5 5 5-5" />
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+          <span>Folder Unduhan</span>
+        </span>
+      </button>
+
+      <div class="menu-divider" role="separator"></div>
+
+      <div class="menu-control-row" aria-label="Kontrol Zoom Halaman">
+        <span class="menu-control-label">Zoom</span>
+        <div class="menu-zoom-controls">
+          <button id="btnMenuZoomOut" type="button" class="menu-mini-btn" aria-label="Perkecil tampilan halaman">-</button>
+          <span id="menuZoomReadout" class="menu-zoom-readout mono">100%</span>
+          <button id="btnMenuZoomIn" type="button" class="menu-mini-btn" aria-label="Perbesar tampilan halaman">+</button>
+          <button id="btnMenuZoomReset" type="button" class="menu-mini-btn" aria-label="Reset zoom ke 100%">Reset</button>
+        </div>
+      </div>
+
+      <div class="menu-control-block" aria-label="Tema Global">
+        <span class="menu-control-label">Tema Global (UI &amp; Web)</span>
+        <div class="menu-theme-pills" role="group" aria-label="Pilih mode tema global">
+          <button type="button" class="theme-pill-btn" data-set-theme="light">Terang</button>
+          <button type="button" class="theme-pill-btn" data-set-theme="dark">Gelap</button>
+          <button type="button" class="theme-pill-btn" data-set-theme="system">Sistem</button>
+        </div>
+      </div>
+
+      <div class="menu-divider" role="separator"></div>
+
+      <button id="menuClearSiteCache" type="button" class="menu-item" role="menuitem">
+        <span class="menu-item-left">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+          </svg>
+          <span>Bersihkan Cache &amp; Muat Ulang</span>
+        </span>
+      </button>
+
+      <button id="menuOpenSettings" type="button" class="menu-item" role="menuitem">
+        <span class="menu-item-left">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Setelan Browser</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Workspace Split: Browser Canvas (Left) + Proctor Control Sidebar (Right) -->
+    <div class="workspace-body">
+      <!-- Internal View 1: Home (cbt://home) -->
+      <main id="homeCanvas" class="internal-canvas">
+        <div class="home-inner">
+          <div class="home-header">
+            <svg class="home-logo" viewBox="0 0 120 120" width="52" height="52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="ex-sw-home" x1="12%" y1="88%" x2="90%" y2="24%">
+                  <stop offset="0%" stop-color="#EA580C" />
+                  <stop offset="100%" stop-color="#FDBA74" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="116" height="116" rx="26" fill="#18181B" />
+              <path d="M44 21h27l18 18v44c0 8.5-6.5 15-15 15H46c-8.5 0-15-6.5-15-15V36c0-8.5 6.5-15 13-15z" fill="#FAF9F6" />
+              <path d="M71 21v12.5c0 3 2.5 5.5 5.5 5.5H89L71 21z" fill="#EA580C" />
+              <g transform="skewX(-6)">
+                <rect x="43" y="37" width="17" height="16" rx="4" fill="#EA580C" stroke="#27272A" stroke-width="3.2" />
+                <path d="M47.5 45.2l3.4 3.4 6.2-6.6" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="44.5" y="58" width="14.5" height="12.5" rx="3.5" fill="none" stroke="#27272A" stroke-width="3.2" />
+                <rect x="46" y="75.5" width="13.5" height="11.5" rx="3.2" fill="none" stroke="#27272A" stroke-width="3.2" />
+              </g>
+              <rect x="61" y="44" width="21" height="5.4" rx="2.7" fill="#27272A" />
+              <rect x="60" y="61.5" width="22" height="5.4" rx="2.7" fill="#27272A" />
+              <rect x="59" y="78.5" width="19" height="5.4" rx="2.7" fill="#27272A" />
+              <path d="M30 61C12 73 14 96 39 99c28 3 62-17 69-42 5-16-3-26-18-27 10 5 13 14 8 25-7 17-34 33-57 33-18 0-22-11-11-27z" fill="url(#ex-sw-home)" />
+            </svg>
+            <div>
+              <h1>e<span class="brand-x">X</span>ambat: Konsol Browser dan Pengawas</h1>
+              <p class="home-lead">eXam Browser &amp; Assessment Tool. Buka Google Form atau platform kuis di browser ini, lalu buat QR Sesi di panel kanan untuk mengunci layar HP siswa.</p>
+            </div>
+          </div>
+
+          <div class="lan-strip" aria-label="Status Server Jaringan Lokal">
+            <div class="lan-strip-left">
+              <span class="lan-live-dot" aria-hidden="true"></span>
+              <span class="lan-strip-label">Server LAN Guru Aktif</span>
+            </div>
+            <span id="homeLanReadout" class="lan-strip-value mono">Menyiapkan server lokal...</span>
+          </div>
+
+          <section class="quick-launch" aria-labelledby="quickLaunchHeading">
+            <h2 id="quickLaunchHeading" class="section-heading">Buka Layanan Tugas dan Kuis</h2>
+            <div class="quick-links">
+              <button type="button" class="quick-link-btn" data-open-url="https://docs.google.com/forms/">
+                <span class="quick-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6M9 13h6M9 17h4" />
+                  </svg>
+                </span>
+                <span class="quick-link-text">
+                  <strong>Google Forms</strong>
+                  <span>Buat atau buka tautan soal formulir</span>
+                </span>
+              </button>
+
+              <button type="button" class="quick-link-btn" data-open-url="https://drive.google.com/">
+                <span class="quick-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+                  </svg>
+                </span>
+                <span class="quick-link-text">
+                  <strong>Google Drive</strong>
+                  <span>Kelola berkas dan spreadsheet nilai</span>
+                </span>
+              </button>
+
+              <button type="button" class="quick-link-btn" data-open-url="https://quizizz.com/">
+                <span class="quick-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                </span>
+                <span class="quick-link-text">
+                  <strong>Quizizz / Wayground</strong>
+                  <span>Kuis interaktif dan evaluasi kelas</span>
+                </span>
+              </button>
+
+              <button type="button" class="quick-link-btn" data-open-url="https://kahoot.com/">
+                <span class="quick-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                </span>
+                <span class="quick-link-text">
+                  <strong>Kahoot!</strong>
+                  <span>Host kuis cepat atau tantangan kelas</span>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <section class="workflow-guide" aria-labelledby="guideHeading">
+            <h2 id="guideHeading" class="section-heading">Alur Pelaksanaan di Kelas</h2>
+            <ol class="guide-steps">
+              <li>
+                <strong>Siapkan jaringan lokal:</strong> Hubungkan laptop guru dan HP siswa ke Wi-Fi sekolah atau Hotspot laptop yang sama. Jika siswa memakai kuota seluler, eXambat otomatis beralih ke kunci PIN atau QR Keluar offline.
+              </li>
+              <li>
+                <strong>Buka soal dan salin tautan:</strong> Buka Google Forms atau web kuis di atas, pastikan berada di alamat soal siswa, lalu klik <strong>Jadikan Link Ujian</strong> di bilah atas.
+              </li>
+              <li>
+                <strong>Tampilkan QR dan pantau siswa:</strong> Mulai sesi di panel kanan, klik <strong>Proyektor QR Sesi</strong> agar mudah dipindai dari bangku belakang, lalu setujui permintaan keluar siswa di tab <strong>Pantau Siswa</strong>.
+              </li>
+            </ol>
+          </section>
+        </div>
+      </main>
+
+      <!-- Internal View 2: History (cbt://history) -->
+      <section id="historyCanvas" class="internal-canvas" aria-labelledby="historyPageHeading" hidden>
+        <div class="subpage-inner">
+          <div class="subpage-header">
+            <div>
+              <h2 id="historyPageHeading" class="subpage-title">Riwayat Penjelajahan</h2>
+              <p class="subpage-subtitle">Daftar halaman soal dan situs yang pernah dibuka di browser guru ini.</p>
+            </div>
+            <button id="btnClearAllHistory" type="button" class="btn btn-danger btn-compact">Hapus Semua Riwayat</button>
+          </div>
+
+          <div class="history-search-bar">
+            <label for="inputHistorySearch" class="sr-only">Cari di riwayat penjelajahan</label>
+            <input id="inputHistorySearch" type="search" class="field-input history-search-input" placeholder="Cari judul soal atau URL di riwayat..." autocomplete="off" />
+          </div>
+
+          <div id="historyEmpty" class="empty-state">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <p class="empty-title">Belum ada riwayat tersimpan</p>
+            <p class="empty-desc">Situs web, Google Forms, atau kuis yang Anda buka akan tercatat otomatis di halaman ini.</p>
+          </div>
+
+          <ul id="historyList" class="data-list" aria-label="Daftar Riwayat Situs" hidden></ul>
+        </div>
+      </section>
+
+      <!-- Internal View 3: Settings (cbt://settings) -->
+      <section id="settingsCanvas" class="internal-canvas" aria-labelledby="settingsPageHeading" hidden>
+        <div class="settings-layout">
+          <nav class="settings-rail" aria-label="Kategori Setelan Browser">
+            <h2 id="settingsPageHeading" class="settings-rail-heading">Setelan Browser</h2>
+            <button type="button" class="settings-nav-btn active" data-settings-section="appearance">Tampilan &amp; Tema</button>
+            <button type="button" class="settings-nav-btn" data-settings-section="privacy">Privasi &amp; Cache</button>
+            <button type="button" class="settings-nav-btn" data-settings-section="browser">Pencarian &amp; Bookmark</button>
+            <button type="button" class="settings-nav-btn" data-settings-section="proctor">Pengawas Ujian</button>
+          </nav>
+
+          <div class="settings-content">
+            <div id="settingsToast" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+
+            <!-- Section: Appearance & Global Theme -->
+            <div id="setSecAppearance" class="settings-group">
+              <h3 class="settings-group-title">Tampilan dan Tema Global</h3>
+              <p class="settings-group-desc">Menyinkronkan warna bingkai Windows, antarmuka eXambat, dan preferensi tema situs web (seperti Google Search atau Google Drive) di seluruh tab.</p>
+
+              <div class="settings-surface">
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <strong>Mode Tema Global</strong>
+                    <span>Mengatur skema warna aplikasi dan sinyal prefers-color-scheme WebView2 ke seluruh situs web.</span>
+                  </div>
+                  <div class="theme-choice-group" role="group" aria-label="Mode Tema Global">
+                    <button type="button" class="btn btn-secondary btn-compact" data-set-theme="light">Terang</button>
+                    <button type="button" class="btn btn-secondary btn-compact" data-set-theme="dark">Gelap</button>
+                    <button type="button" class="btn btn-secondary btn-compact" data-set-theme="system">Ikuti Sistem</button>
+                  </div>
+                </div>
+
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <label for="setCheckForceDarkWeb"><strong>Terapkan Mode Gelap ke Semua Situs Web (Force Dark)</strong></label>
+                    <span>Otomatis menggelapkan halaman yang tetap putih saat Tema Gelap aktif (seperti Google Drive dan Google Forms) tanpa membalik warna foto atau kode QR.</span>
+                  </div>
+                  <input id="setCheckForceDarkWeb" type="checkbox" class="settings-checkbox" checked />
+                </div>
+
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <label for="setSelectDefaultZoom"><strong>Zoom Halaman Bawaan</strong></label>
+                    <span>Ukuran perbesaran standar untuk setiap tab web (berguna saat dihubungkan ke proyektor kelas).</span>
+                  </div>
+                  <select id="setSelectDefaultZoom" class="field-select settings-select">
+                    <option value="0.8">80%</option>
+                    <option value="0.9">90%</option>
+                    <option value="1">100% (Standar)</option>
+                    <option value="1.1">110%</option>
+                    <option value="1.25">125%</option>
+                    <option value="1.5">150%</option>
+                  </select>
+                </div>
+
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <label for="setCheckBookmarksBar"><strong>Tampilkan Bilah Bookmark</strong></label>
+                    <span>Menampilkan deretan halaman favorit tepat di bawah kolom URL (pintasan Ctrl+Shift+B).</span>
+                  </div>
+                  <input id="setCheckBookmarksBar" type="checkbox" class="settings-checkbox" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Section: Privacy, Cache & Account Data -->
+            <div id="setSecPrivacy" class="settings-group" hidden>
+              <h3 class="settings-group-title">Privasi, Cache, dan Data Situs</h3>
+              <p class="settings-group-desc">Profil penyimpanan browser web dipisahkan dari pengaturan eXambat, sehingga pembersihan cache atau cookie tidak menghapus setelan dan bookmark Anda.</p>
+
+              <div class="settings-surface">
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <strong>Bersihkan Cache &amp; Resource Aplikasi Web (Tanpa Logout)</strong>
+                    <span>Menghapus Disk Cache, IndexedDB, CacheStorage, dan Service Worker untuk mengatasi gangguan muat Google Forms tanpa mengeluarkan akun Google Anda.</span>
+                  </div>
+                  <button id="btnSetClearSiteCache" type="button" class="btn btn-primary btn-compact">Bersihkan Cache Situs</button>
+                </div>
+
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <strong>Hapus Seluruh Data Penjelajahan &amp; Logout Akun Web</strong>
+                    <span>Menghapus semua cookie, sesi login akun Google/kuis, serta penyimpanan lokal situs web di seluruh tab.</span>
+                  </div>
+                  <button id="btnSetClearAllData" type="button" class="btn btn-danger btn-compact">Hapus Data &amp; Logout</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section: Search, Bookmarks & Downloads -->
+            <div id="setSecBrowser" class="settings-group" hidden>
+              <h3 class="settings-group-title">Pencarian, Bookmark, dan Unduhan</h3>
+              <p class="settings-group-desc">Atur mesin pencari di kolom alamat, akses berkas nilai yang diunduh, dan kelola daftar halaman favorit Anda.</p>
+
+              <div class="settings-surface">
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <label for="setSelectSearchEngine"><strong>Mesin Pencari Kolom Alamat</strong></label>
+                    <span>Digunakan saat Anda mengetik kata kunci pencarian langsung di kolom alamat atas.</span>
+                  </div>
+                  <select id="setSelectSearchEngine" class="field-select settings-select">
+                    <option value="google">Google</option>
+                    <option value="bing">Microsoft Bing</option>
+                    <option value="duckduckgo">DuckDuckGo</option>
+                  </select>
+                </div>
+
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <strong>Folder Unduhan Berkas</strong>
+                    <span>Buka direktori Downloads Windows tempat rekap nilai spreadsheet atau berkas soal disimpan.</span>
+                  </div>
+                  <button id="btnSetOpenDownloads" type="button" class="btn btn-secondary btn-compact">Buka Folder Downloads</button>
+                </div>
+              </div>
+
+              <h4 class="settings-subheading">Tambah &amp; Kelola Bookmark</h4>
+              <form id="formAddBookmark" class="bookmark-add-form">
+                <div class="bookmark-add-fields">
+                  <label for="inputBmTitle" class="sr-only">Judul Bookmark</label>
+                  <input id="inputBmTitle" type="text" class="field-input" placeholder="Judul (misal: Soal UH Kelas XI)" maxlength="48" required />
+                  <label for="inputBmUrl" class="sr-only">Alamat URL Bookmark</label>
+                  <input id="inputBmUrl" type="url" class="field-input" placeholder="https://docs.google.com/forms/..." required />
+                </div>
+                <button type="submit" class="btn btn-accent btn-compact">Tambah Bookmark</button>
+              </form>
+
+              <ul id="settingsBookmarksList" class="data-list" aria-label="Daftar Bookmark Tersimpan"></ul>
+            </div>
+
+            <!-- Section: Proctor & Session Preferences -->
+            <div id="setSecProctor" class="settings-group" hidden>
+              <h3 class="settings-group-title">Preferensi Pengawas Ujian</h3>
+              <p class="settings-group-desc">Pengaturan bawaan untuk pembuatan kode sesi QR dan peringatan pelanggaran siswa di laptop guru.</p>
+
+              <div class="settings-surface">
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <label for="setSelectPinDigits"><strong>Panjang PIN Keluar Offline Otomatis</strong></label>
+                    <span>Jumlah digit angka acak ketika kolom PIN kustom dikosongkan saat membuat sesi ujian.</span>
+                  </div>
+                  <select id="setSelectPinDigits" class="field-select settings-select">
+                    <option value="4">4 Digit Angka</option>
+                    <option value="6">6 Digit Angka (Standar)</option>
+                    <option value="8">8 Digit Angka</option>
+                  </select>
+                </div>
+
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <label for="setCheckSoundAlerts"><strong>Bunyi Peringatan di Laptop Guru</strong></label>
+                    <span>Bunyikan nada peringatan saat ada siswa melanggar kunci layar atau meminta izin keluar.</span>
+                  </div>
+                  <input id="setCheckSoundAlerts" type="checkbox" class="settings-checkbox" checked />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Proctor Sidebar (380px width) -->
+      <aside id="proctorSidebar" class="proctor-sidebar" aria-label="Panel Kontrol Ujian eXambat">
+        <div class="sidebar-header">
+          <div class="segmented-tabs" role="tablist" aria-label="Menu Pengawas">
+            <button id="tabBtnSession" type="button" role="tab" aria-selected="true" aria-controls="panelSession" class="seg-tab active">
+              Sesi dan QR
+            </button>
+            <button id="tabBtnRoster" type="button" role="tab" aria-selected="false" aria-controls="panelRoster" class="seg-tab">
+              <span>Pantau Siswa</span>
+              <span id="rosterCountBadge" class="count-chip" hidden>0</span>
+            </button>
+          </div>
+
+          <button id="btnToggleSound" type="button" class="icon-btn" aria-label="Aktifkan atau matikan bunyi peringatan guru" aria-pressed="true" title="Suara notifikasi aktif">
+            <svg id="iconSoundOn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="iconSoundOff" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M22 9l-6 6M16 9l6 6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Live Alert Banner (Violations / Exit Requests) -->
+        <div id="liveAlertBanner" class="live-alert-banner" role="alert" aria-live="assertive" hidden>
+          <span id="liveAlertText"></span>
+          <button id="btnDismissAlert" type="button" class="icon-btn alert-close" aria-label="Tutup peringatan">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Panel 1: Session Setup & Active QR Hub -->
+        <section id="panelSession" class="sidebar-panel" role="tabpanel" aria-labelledby="tabBtnSession">
+          <div id="sessionErrorSummary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+          <!-- Idle State: Create New Exam Session -->
+          <form id="sessionForm" class="session-form" novalidate>
+            <div class="field-group">
+              <label for="inputTitle" class="field-label">Judul Tugas atau Ujian</label>
+              <input id="inputTitle" type="text" class="field-input" placeholder="Contoh: Ulangan Harian Bab 3" maxlength="80" />
+            </div>
+
+            <div class="field-group">
+              <label for="inputExamUrl" class="field-label">Tautan Google Form / Web Kuis</label>
+              <input id="inputExamUrl" type="url" class="field-input" placeholder="https://docs.google.com/forms/..." aria-describedby="examUrlHint" required />
+              <p id="examUrlHint" class="field-hint">Buka soal di browser kiri lalu tekan "Jadikan Link Ujian", atau tempel tautan langsung di sini.</p>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="selectHostIp" class="field-label">Alamat IP LAN / Hotspot Guru</label>
+                <button id="btnRefreshIps" type="button" class="text-action-btn">Segarkan IP</button>
+              </div>
+              <select id="selectHostIp" class="field-select" aria-describedby="lanStatusHint"></select>
+              <p id="lanStatusHint" class="field-hint">Server lokal berjalan di port <span id="lanPortDisplay" class="mono">8787</span>.</p>
+            </div>
+
+            <div class="field-group">
+              <label for="inputCustomPin" class="field-label">PIN Keluar Offline (Opsional, 4 sampai 8 angka)</label>
+              <input id="inputCustomPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" class="field-input mono" placeholder="Kosongkan untuk PIN acak otomatis" />
+            </div>
+
+            <button id="btnStartSession" type="submit" class="btn btn-accent btn-full">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="2.5" height="2.5" fill="currentColor" stroke="none" />
+                <rect x="18.5" y="14" width="2.5" height="2.5" fill="currentColor" stroke="none" />
+                <rect x="14" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none" />
+                <rect x="18.5" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Mulai Sesi dan Buat QR</span>
+            </button>
+          </form>
+
+          <!-- Active Session State -->
+          <div id="activeSessionBox" class="active-session-box" hidden>
+            <div class="session-meta-bar">
+              <div>
+                <h2 id="activeSessionTitle" class="active-title"></h2>
+                <p class="active-meta">
+                  <span>Kode Sesi:</span> <strong id="activeSessionSid" class="mono"></strong>
+                </p>
+              </div>
+              <span class="status-tag status-active">Sesi Aktif</span>
+            </div>
+
+            <div class="qr-card">
+              <div id="activeQrPreview" class="qr-plate" aria-label="Pratinjau Kode QR Sesi"></div>
+              <div class="qr-actions">
+                <button id="btnOpenProjectorSession" type="button" class="btn btn-primary btn-full">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                  <span>Proyektor QR Sesi</span>
+                </button>
+                <button id="btnOpenProjectorExit" type="button" class="btn btn-secondary btn-full">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 7.8-1.2" />
+                  </svg>
+                  <span>Proyektor QR Keluar Offline</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pin-box">
+              <div class="pin-box-row">
+                <div>
+                  <span class="pin-caption">PIN Keluar Darurat (Offline)</span>
+                  <div id="activePinValue" class="pin-code mono">******</div>
+                </div>
+                <button id="btnTogglePin" type="button" class="btn btn-secondary btn-compact" aria-pressed="false">
+                  Tampilkan
+                </button>
+              </div>
+              <p class="field-hint">Hanya untuk siswa yang koneksinya terputus dari Wi-Fi guru. Hash PIN tersimpan aman di QR sesi.</p>
+            </div>
+
+            <div class="field-group">
+              <label for="selectActiveHostIp" class="field-label">Ganti IP LAN Jika Jaringan Berubah</label>
+              <select id="selectActiveHostIp" class="field-select"></select>
+              <p id="activeWsUrl" class="field-hint mono"></p>
+            </div>
+
+            <div class="session-url-box">
+              <span class="pin-caption">Tautan Target Siswa</span>
+              <p id="activeExamUrl" class="session-url-text"></p>
+            </div>
+
+            <button id="btnStopSession" type="button" class="btn btn-danger btn-full">
+              Akhiri Sesi Ujian
+            </button>
+          </div>
+        </section>
+
+        <!-- Panel 2: Live Student Roster & Exit Approvals -->
+        <section id="panelRoster" class="sidebar-panel" role="tabpanel" aria-labelledby="tabBtnRoster" hidden>
+          <div class="roster-summary" aria-label="Ringkasan Siswa">
+            <div class="summary-cell">
+              <span class="summary-label">Masuk</span>
+              <strong id="statTotal" class="summary-num mono">0</strong>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">Minta Izin</span>
+              <strong id="statExitReq" class="summary-num mono">0</strong>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">Pelanggaran</span>
+              <strong id="statViolations" class="summary-num mono">0</strong>
+            </div>
+          </div>
+
+          <div class="roster-toolbar">
+            <button id="btnApproveAll" type="button" class="btn btn-success btn-compact" disabled>
+              Izinkan Semua Keluar
+            </button>
+            <button id="btnExportCsv" type="button" class="btn btn-secondary btn-compact" disabled>
+              Ekspor CSV
+            </button>
+          </div>
+
+          <div id="rosterFeedback" class="inline-feedback" role="status" aria-live="polite" hidden></div>
+
+          <!-- Empty State (R-27) -->
+          <div id="rosterEmpty" class="empty-state">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <p class="empty-title">Belum ada siswa terhubung</p>
+            <p id="rosterEmptyDesc" class="empty-desc">Mulai sesi di tab "Sesi dan QR", lalu minta siswa memindai QR Sesi pada jaringan Wi-Fi atau Hotspot yang sama.</p>
+          </div>
+
+          <ul id="rosterList" class="roster-list" aria-label="Daftar Siswa Aktif" hidden></ul>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Fullscreen Projector QR Modal (Hides native WebView2 while visible) -->
+    <div id="projectorModal" class="projector-modal" role="dialog" aria-modal="true" aria-labelledby="projectorTitle" hidden>
+      <div class="projector-dialog">
+        <div class="projector-header">
+          <div>
+            <h2 id="projectorTitle" class="projector-title">QR Sesi Ujian</h2>
+            <p id="projectorSubtitle" class="projector-subtitle"></p>
+          </div>
+          <div class="projector-mode-switch">
+            <button id="btnProjSessionMode" type="button" class="btn btn-primary btn-compact">QR Masuk Sesi</button>
+            <button id="btnProjExitMode" type="button" class="btn btn-secondary btn-compact">QR Keluar Offline</button>
+            <button id="btnCloseProjector" type="button" class="btn btn-primary btn-compact">Tutup (Esc)</button>
+          </div>
+        </div>
+
+        <div class="projector-body">
+          <div id="projectorQrPlate" class="projector-qr-plate"></div>
+          <div class="projector-info">
+            <div class="projector-meta-item">
+              <span class="projector-meta-label">Kode Sesi</span>
+              <strong id="projectorSid" class="projector-meta-value mono"></strong>
+            </div>
+            <div class="projector-meta-item" id="projectorPinBlock" hidden>
+              <span class="projector-meta-label">PIN Keluar Manual</span>
+              <strong id="projectorPin" class="projector-pin-value mono"></strong>
+            </div>
+            <div class="projector-meta-item">
+              <span class="projector-meta-label">Server LAN Guru</span>
+              <strong id="projectorWs" class="projector-meta-url mono"></strong>
+            </div>
+            <p id="projectorInstruction" class="projector-instruction"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
