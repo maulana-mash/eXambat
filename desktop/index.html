@@ -8,139 +8,141 @@
 </head>
 <body>
   <div id="app" class="app-shell">
-    <!-- Top Native Browser Chrome -->
+    <!-- Unified Single-Row Top Bar (44px, frameless with Win11 controls) -->
     <header id="browserChrome" class="browser-chrome">
-      <div class="tab-strip" role="tablist" aria-label="Tab Browser Guru">
-        <div class="brand-mark" aria-label="eXambat">
-          <svg class="icon-brand" viewBox="0 0 120 120" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="ex-sw-top" x1="12%" y1="88%" x2="90%" y2="24%">
-                <stop offset="0%" stop-color="#EA580C" />
-                <stop offset="100%" stop-color="#FDBA74" />
-              </linearGradient>
-            </defs>
-            <rect x="2" y="2" width="116" height="116" rx="26" fill="#18181B" />
-            <path d="M44 21h27l18 18v44c0 8.5-6.5 15-15 15H46c-8.5 0-15-6.5-15-15V36c0-8.5 6.5-15 13-15z" fill="#FAF9F6" />
-            <path d="M71 21v12.5c0 3 2.5 5.5 5.5 5.5H89L71 21z" fill="#EA580C" />
-            <g transform="skewX(-6)">
-              <rect x="43" y="37" width="17" height="16" rx="4" fill="#EA580C" stroke="#27272A" stroke-width="3.2" />
-              <path d="M47.5 45.2l3.4 3.4 6.2-6.6" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-              <rect x="44.5" y="58" width="14.5" height="12.5" rx="3.5" fill="none" stroke="#27272A" stroke-width="3.2" />
-              <rect x="46" y="75.5" width="13.5" height="11.5" rx="3.2" fill="none" stroke="#27272A" stroke-width="3.2" />
-            </g>
-            <rect x="61" y="44" width="21" height="5.4" rx="2.7" fill="#27272A" />
-            <rect x="60" y="61.5" width="22" height="5.4" rx="2.7" fill="#27272A" />
-            <rect x="59" y="78.5" width="19" height="5.4" rx="2.7" fill="#27272A" />
-            <path d="M30 61C12 73 14 96 39 99c28 3 62-17 69-42 5-16-3-26-18-27 10 5 13 14 8 25-7 17-34 33-57 33-18 0-22-11-11-27z" fill="url(#ex-sw-top)" />
-          </svg>
-          <span class="brand-name">e<span class="brand-x">X</span>ambat</span>
+      <nav id="topNavToolbar" class="nav-toolbar" aria-label="Bilah Utama dan Navigasi eXambat">
+        <div class="nav-left">
+          <button id="btnToggleLeftRail" type="button" class="brand-toggle-btn is-expanded" aria-label="Ciutkan atau lebarkan panel tab kiri" aria-expanded="true" title="Klik eXambat untuk ciutkan atau lebarkan panel tab kiri">
+            <svg class="icon-brand" viewBox="0 0 120 120" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="ex-sw-top" x1="12%" y1="88%" x2="90%" y2="24%">
+                  <stop offset="0%" stop-color="#EA580C" />
+                  <stop offset="100%" stop-color="#FDBA74" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="116" height="116" rx="26" fill="#18181B" />
+              <path d="M44 21h27l18 18v44c0 8.5-6.5 15-15 15H46c-8.5 0-15-6.5-15-15V36c0-8.5 6.5-15 13-15z" fill="#FAF9F6" />
+              <path d="M71 21v12.5c0 3 2.5 5.5 5.5 5.5H89L71 21z" fill="#EA580C" />
+              <g transform="skewX(-6)">
+                <rect x="43" y="37" width="17" height="16" rx="4" fill="#EA580C" stroke="#27272A" stroke-width="3.2" />
+                <path d="M47.5 45.2l3.4 3.4 6.2-6.6" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="44.5" y="58" width="14.5" height="12.5" rx="3.5" fill="none" stroke="#27272A" stroke-width="3.2" />
+                <rect x="46" y="75.5" width="13.5" height="11.5" rx="3.2" fill="none" stroke="#27272A" stroke-width="3.2" />
+              </g>
+              <rect x="61" y="44" width="21" height="5.4" rx="2.7" fill="#27272A" />
+              <rect x="60" y="61.5" width="22" height="5.4" rx="2.7" fill="#27272A" />
+              <rect x="59" y="78.5" width="19" height="5.4" rx="2.7" fill="#27272A" />
+              <path d="M30 61C12 73 14 96 39 99c28 3 62-17 69-42 5-16-3-26-18-27 10 5 13 14 8 25-7 17-34 33-57 33-18 0-22-11-11-27z" fill="url(#ex-sw-top)" />
+            </svg>
+            <span class="brand-name">e<span class="brand-x">X</span>ambat</span>
+            <svg class="brand-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <span class="bar-sep" aria-hidden="true"></span>
+
+          <div class="nav-group">
+            <button id="btnBack" type="button" class="icon-btn" aria-label="Halaman sebelumnya" title="Kembali">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button id="btnForward" type="button" class="icon-btn" aria-label="Halaman berikutnya" title="Maju">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+            <button id="btnReload" type="button" class="icon-btn" aria-label="Muat ulang halaman (Ctrl+R)" title="Muat ulang (Ctrl+R)">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8" />
+                <path d="M21 3v5h-5" />
+              </svg>
+            </button>
+            <button id="btnHome" type="button" class="icon-btn" aria-label="Beranda eXambat" title="Beranda Guru">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5" />
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+                <path d="M9.5 21v-6h5v6" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <!-- Chrome-style auto-shrinking tab row + trailing '+' button right next to last tab -->
-        <div class="chrome-tabs-row">
-          <div id="tabsContainer" class="tabs-container"></div>
-          <button id="btnNewTab" type="button" class="icon-btn tab-add-btn" aria-label="Tab baru (Ctrl+T)" title="Tab baru (Ctrl+T)">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
+        <div class="omnibox-drag-zone">
+          <form id="omniboxForm" class="omnibox-form" role="search">
+            <button id="btnSiteInfo" type="button" class="omnibox-info-btn" aria-label="Informasi situs aktif" aria-expanded="false" aria-controls="siteInfoBar" title="Lihat informasi halaman dan koneksi">
+              <svg id="iconSiteLock" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              <svg id="iconSiteInternal" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg>
+            </button>
+            <label for="omniboxInput" class="sr-only">Alamat situs web atau kata kunci pencarian</label>
+            <input
+              id="omniboxInput"
+              type="text"
+              class="omnibox-input"
+              placeholder="Ketik alamat Google Form, web kuis, atau cari di Google (Ctrl+L)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="btnBookmarkStar" type="button" class="omnibox-star-btn" aria-label="Simpan halaman ini ke Bookmark (Ctrl+D)" aria-pressed="false" title="Simpan ke Bookmark (Ctrl+D)" disabled>
+              <svg id="iconStarOutline" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5" />
+              </svg>
+              <svg id="iconStarFilled" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5" />
+              </svg>
+            </button>
+            <button type="submit" class="omnibox-go-btn" aria-label="Buka alamat">Buka</button>
+          </form>
         </div>
-      </div>
-
-      <nav class="nav-toolbar" aria-label="Navigasi Browser dan Kontrol Konsol">
-        <div class="nav-group">
-          <button id="btnBack" type="button" class="icon-btn" aria-label="Halaman sebelumnya" title="Kembali">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button id="btnForward" type="button" class="icon-btn" aria-label="Halaman berikutnya" title="Maju">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </button>
-          <button id="btnReload" type="button" class="icon-btn" aria-label="Muat ulang halaman (Ctrl+R)" title="Muat ulang (Ctrl+R)">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8" />
-              <path d="M21 3v5h-5" />
-            </svg>
-          </button>
-          <button id="btnHome" type="button" class="icon-btn" aria-label="Beranda eXambat" title="Beranda Guru">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 10.5L12 3l9 7.5" />
-              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
-              <path d="M9.5 21v-6h5v6" />
-            </svg>
-          </button>
-        </div>
-
-        <form id="omniboxForm" class="omnibox-form" role="search">
-          <button id="btnSiteInfo" type="button" class="omnibox-info-btn" aria-label="Informasi situs aktif" aria-expanded="false" aria-controls="siteInfoBar" title="Lihat informasi halaman dan koneksi">
-            <svg id="iconSiteLock" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-              <rect x="5" y="11" width="14" height="10" rx="2" />
-              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-            </svg>
-            <svg id="iconSiteInternal" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 16v-4M12 8h.01" />
-            </svg>
-          </button>
-          <label for="omniboxInput" class="sr-only">Alamat situs web atau kata kunci pencarian</label>
-          <input
-            id="omniboxInput"
-            type="text"
-            class="omnibox-input"
-            placeholder="Ketik alamat Google Form, web kuis, atau cari di Google (Ctrl+L)"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <button id="btnBookmarkStar" type="button" class="omnibox-star-btn" aria-label="Simpan halaman ini ke Bookmark (Ctrl+D)" aria-pressed="false" title="Simpan ke Bookmark (Ctrl+D)" disabled>
-            <svg id="iconStarOutline" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5" />
-            </svg>
-            <svg id="iconStarFilled" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-              <polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5" />
-            </svg>
-          </button>
-          <button type="submit" class="omnibox-go-btn" aria-label="Buka alamat">Buka</button>
-        </form>
 
         <div class="toolbar-actions">
-          <button id="btnUseCurrentUrl" type="button" class="btn btn-secondary btn-compact" title="Salin alamat tab aktif ke formulir sesi ujian" disabled>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-              <rect x="14" y="14" width="2.5" height="2.5" fill="currentColor" stroke="none" />
-              <rect x="18.5" y="14" width="2.5" height="2.5" fill="currentColor" stroke="none" />
-              <rect x="14" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none" />
-              <rect x="18.5" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none" />
-            </svg>
-            <span>Jadikan Link Ujian</span>
-          </button>
-
-          <button id="btnToggleSidebar" type="button" class="icon-btn" aria-label="Tampilkan atau sembunyikan panel kontrol ujian" aria-expanded="true" title="Panel Kontrol Ujian">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <path d="M15 4v16" />
-            </svg>
-          </button>
+          <div class="proctor-split-pill" role="group" aria-label="Tautan Ujian dan Panel Pengawas">
+            <button id="btnUseCurrentUrl" type="button" class="split-icon-btn" aria-label="Jadikan Link Ujian" title="Jadikan Link Ujian (salin alamat tab aktif ke formulir sesi)" disabled>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+            </button>
+            <span class="split-divider" aria-hidden="true"></span>
+            <button id="btnToggleSidebar" type="button" class="split-icon-btn is-active" aria-label="Tampilkan atau sembunyikan panel kontrol ujian" aria-expanded="true" title="Buka / Tutup Panel Pengawas Ujian">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M15 4v16" />
+              </svg>
+            </button>
+          </div>
 
           <button id="btnBrowserMenu" type="button" class="icon-btn" aria-label="Menu dan setelan browser" aria-expanded="false" aria-controls="browserMenuPopover" title="Menu dan Setelan eXambat">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
               <circle cx="12" cy="5" r="1.8" />
               <circle cx="12" cy="12" r="1.8" />
               <circle cx="12" cy="19" r="1.8" />
             </svg>
           </button>
+
+          <span class="bar-sep" aria-hidden="true"></span>
+
+          <div class="win-controls" aria-label="Kontrol Jendela Windows">
+            <button id="btnWinMinimize" type="button" class="win-btn" aria-label="Minimize" title="Perkecil jendela">
+              <svg viewBox="0 0 12 12" width="11" height="11" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 6h10" /></svg>
+            </button>
+            <button id="btnWinMaximize" type="button" class="win-btn" aria-label="Maximize" title="Perbesar / Pulihkan ukuran jendela">
+              <svg id="iconWinMax" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="1" /></svg>
+              <svg id="iconWinRestore" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" hidden><rect x="1.5" y="3.5" width="7" height="7" rx="1" /><path d="M3.5 3.5V2a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-.5.5H8.5" /></svg>
+            </button>
+            <button id="btnWinClose" type="button" class="win-btn win-close" aria-label="Close" title="Tutup aplikasi">
+              <svg viewBox="0 0 12 12" width="11" height="11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10" /></svg>
+            </button>
+          </div>
         </div>
       </nav>
-
-      <!-- Chrome-style Bookmarks Bar (Ctrl+Shift+B) -->
-      <div id="bookmarksBar" class="bookmarks-bar" role="region" aria-label="Bilah Bookmark">
-        <div id="bookmarksBarList" class="bookmarks-bar-list"></div>
-        <span id="bookmarksBarEmpty" class="bookmarks-bar-empty" hidden>Klik ikon bintang di kolom alamat (Ctrl+D) untuk menyimpan soal favorit di sini.</span>
-      </div>
 
       <!-- Chrome-style Expandable Site Info Strip -->
       <div id="siteInfoBar" class="site-info-bar" role="region" aria-label="Detail Informasi Halaman" hidden>
@@ -189,7 +191,7 @@
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5" />
           </svg>
-          <span>Bilah Bookmark</span>
+          <span>Bookmark Panel Kiri</span>
         </span>
         <span id="menuBookmarksStatus" class="menu-shortcut">Aktif</span>
       </button>
@@ -248,8 +250,31 @@
       </button>
     </div>
 
-    <!-- Workspace Split: Browser Canvas (Left) + Proctor Control Sidebar (Right) -->
+    <!-- Workspace 3-Pane Split: Left Vertical Tabs (216px/54px) + Center Canvas + Right Proctor Sidebar (380px) -->
     <div class="workspace-body">
+      <aside id="leftTabsSidebar" class="left-rail" aria-label="Panel Bookmark dan Tab Vertikal">
+        <div id="bookmarksBar" class="rail-bookmarks-section" role="region" aria-label="Bookmark Cepat">
+          <div class="rail-section-label"><span>Bookmark</span></div>
+          <div id="bookmarksBarList" class="rail-bookmarks-list"></div>
+          <span id="bookmarksBarEmpty" class="rail-bookmarks-empty" hidden>Klik bintang di kolom alamat (Ctrl+D) untuk menyimpan favorit.</span>
+          <div class="rail-divider" role="separator"></div>
+        </div>
+
+        <div class="rail-section-label">
+          <span>Tab Terbuka</span>
+          <span id="tabCountBadge" class="mono">1</span>
+        </div>
+
+        <div id="tabsContainer" class="rail-tabs-list" role="tablist" aria-orientation="vertical" aria-label="Tab Browser Guru"></div>
+
+        <button id="btnNewTab" type="button" class="rail-new-tab-btn" aria-label="Tab baru (Ctrl+T)" title="Tab baru (Ctrl+T)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span class="rail-new-tab-label">Tab Baru</span>
+        </button>
+      </aside>
+
       <!-- Internal View 1: Home (cbt://home) -->
       <main id="homeCanvas" class="internal-canvas">
         <div class="home-inner">
@@ -450,8 +475,8 @@
 
                 <div class="settings-row">
                   <div class="settings-row-info">
-                    <label for="setCheckBookmarksBar"><strong>Tampilkan Bilah Bookmark</strong></label>
-                    <span>Menampilkan deretan halaman favorit tepat di bawah kolom URL (pintasan Ctrl+Shift+B).</span>
+                    <label for="setCheckBookmarksBar"><strong>Tampilkan Bookmark di Panel Kiri</strong></label>
+                    <span>Menampilkan daftar halaman favorit di bagian atas panel tab kiri (pintasan Ctrl+Shift+B).</span>
                   </div>
                   <input id="setCheckBookmarksBar" type="checkbox" class="settings-checkbox" />
                 </div>

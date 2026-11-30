@@ -268,10 +268,9 @@ pub fn is_exam_completed_url(url_str: &str) -> bool {
     let host = host_raw.to_ascii_lowercase();
     let path = parsed.path().to_ascii_lowercase();
 
-    // Google Forms
-    if host == "docs.google.com" && path.contains("/forms/") && path.ends_with("/formresponse") {
-        return true;
-    }
+    // Google Forms intentionally NOT matched by URL alone:
+    // multi-section forms POST to `/formResponse` on every "Next" / "Back" section transition.
+    // Final submission for Google Forms is verified via DOM structure in ExamLockActivity.kt.
 
     // Kahoot
     if (host == "kahoot.it" || host.ends_with(".kahoot.it"))
@@ -548,7 +547,9 @@ mod tests {
 
     #[test]
     fn multi_platform_quiz_completion_detection() {
-        assert!(is_exam_completed_url(
+        // Multi-section Google Forms also navigate to /formResponse on section transitions,
+        // so URL-only check must not mark Google Forms as completed prematurely.
+        assert!(!is_exam_completed_url(
             "https://docs.google.com/forms/d/e/1FAIpQLScTest/formResponse"
         ));
         assert!(!is_exam_completed_url(

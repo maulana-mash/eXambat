@@ -41,6 +41,8 @@ pub struct BrowserSettings {
     pub theme_mode: String,
     /// Applies Chromium Auto Dark Mode to light-only websites (Google Drive, Google Forms, etc.) when dark theme is active
     pub force_dark_web: bool,
+    /// Collapses the left vertical bookmarks/tabs sidebar into a compact 54px icon rail
+    pub left_rail_compact: bool,
     /// 0.8 ..= 1.5
     pub default_zoom: f64,
     pub show_bookmarks_bar: bool,
@@ -56,6 +58,7 @@ impl Default for BrowserSettings {
         Self {
             theme_mode: "light".to_string(),
             force_dark_web: true,
+            left_rail_compact: false,
             default_zoom: 1.0,
             show_bookmarks_bar: true,
             search_engine: "google".to_string(),

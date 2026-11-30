@@ -11,7 +11,8 @@ use tauri::{
 use url::Url;
 use uuid::Uuid;
 
-pub const DEFAULT_TOP_INSET: f64 = 122.0;
+pub const DEFAULT_TOP_INSET: f64 = 44.0;
+pub const DEFAULT_LEFT_INSET: f64 = 216.0;
 pub const DEFAULT_RIGHT_INSET: f64 = 380.0;
 pub const MENU_POPUP_WIDTH: f64 = 298.0;
 pub const MENU_POPUP_DEFAULT_HEIGHT: f64 = 390.0;
@@ -31,6 +32,7 @@ pub struct TabInfo {
 #[derive(Debug, Clone, Copy)]
 pub struct ViewportLayout {
     pub top_inset: f64,
+    pub left_inset: f64,
     pub right_inset: f64,
     pub hide_content: bool,
 }
@@ -39,6 +41,7 @@ impl Default for ViewportLayout {
     fn default() -> Self {
         Self {
             top_inset: DEFAULT_TOP_INSET,
+            left_inset: DEFAULT_LEFT_INSET,
             right_inset: DEFAULT_RIGHT_INSET,
             hide_content: false,
         }
@@ -215,7 +218,7 @@ impl BrowserManager {
         };
 
         let right_pad = anchor_right.unwrap_or(10.0).max(4.0);
-        let top_off = anchor_top.unwrap_or(86.0).max(40.0);
+        let top_off = anchor_top.unwrap_or(46.0).max(36.0);
 
         let w_phys = (MENU_POPUP_WIDTH * scale).round() as u32;
         let h_phys = (h_log * scale).round() as u32;
@@ -282,13 +285,17 @@ impl BrowserManager {
         &self,
         app: &AppHandle,
         top_inset: Option<f64>,
+        left_inset: Option<f64>,
         right_inset: Option<f64>,
         hide_content: Option<bool>,
     ) {
         {
             let mut l = self.layout.write();
             if let Some(t) = top_inset {
-                l.top_inset = t.max(40.0);
+                l.top_inset = t.max(36.0);
+            }
+            if let Some(li) = left_inset {
+                l.left_inset = li.max(0.0);
             }
             if let Some(r) = right_inset {
                 l.right_inset = r.max(0.0);
@@ -338,7 +345,7 @@ impl BrowserManager {
         let active_id = self.active_id.read().clone();
         let tabs = self.tabs.read().clone();
 
-        let content_w = (win_w - layout.right_inset).max(120.0);
+        let content_w = (win_w - layout.left_inset - layout.right_inset).max(120.0);
         let content_h = (win_h - layout.top_inset).max(120.0);
 
         for tab in tabs {
@@ -349,7 +356,7 @@ impl BrowserManager {
                 let should_show = !layout.hide_content && active_id.as_deref() == Some(&tab.id);
                 if should_show {
                     let _ = wv.set_bounds(Rect {
-                        position: LogicalPosition::new(0.0, layout.top_inset).into(),
+                        position: LogicalPosition::new(layout.left_inset, layout.top_inset).into(),
                         size: LogicalSize::new(content_w, content_h).into(),
                     });
                     let _ = wv.show();
@@ -811,9 +818,9 @@ impl BrowserManager {
         let wv = window
             .add_child(
                 builder,
-                LogicalPosition::new(0.0, layout.top_inset),
+                LogicalPosition::new(layout.left_inset, layout.top_inset),
                 LogicalSize::new(
-                    (win_w - layout.right_inset).max(120.0),
+                    (win_w - layout.left_inset - layout.right_inset).max(120.0),
                     (win_h - layout.top_inset).max(120.0),
                 ),
             )

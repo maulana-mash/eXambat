@@ -334,27 +334,130 @@ class ExamLockActivity : AppCompatActivity(), RustEventListener {
                 }, true);
                 document.addEventListener('dragstart', function(e) { e.preventDefault(); }, true);
               }
+              window.__eXambatDoneStreak = 0;
               if (!window.__eXambatObserver) {
                 var donePhrases = [
                   'jawaban anda telah direkam',
-                  'your response has been recorded',
+                  'tanggapan anda telah direkam',
                   'tanggapan anda telah dicatat',
+                  'your response has been recorded',
                   'thanks! your response was submitted',
                   'terima kasih! tanggapan anda',
                   'quiz complete',
                   'you finished!'
                 ];
+                var alreadyRespondedPhrases = [
+                  'anda sudah menanggapi',
+                  "you've already responded",
+                  'you have already responded',
+                  'anda hanya dapat mengisi formulir ini sekali',
+                  'you can fill out this form only once',
+                  'tanggapan anda sudah terekam'
+                ];
+                var postSubmitPhrases = [
+                  'lihat skor',
+                  'view score',
+                  'kirim jawaban lain',
+                  'submit another response',
+                  'edit tanggapan',
+                  'edit your response',
+                  'lihat tanggapan sebelumnya',
+                  'see previous responses'
+                ];
+                var closedPhrases = [
+                  'tidak lagi menerima tanggapan',
+                  'no longer accepting responses',
+                  'formulir tidak lagi menerima',
+                  'anda memerlukan izin',
+                  'you need permission'
+                ];
+                var actionLabels = [
+                  'kirim',
+                  'submit',
+                  'berikutnya',
+                  'next',
+                  'kembali',
+                  'back',
+                  'kosongkan formulir',
+                  'clear form'
+                ];
+                var isVisible = function(el) {
+                  if (!el) return false;
+                  var st = window.getComputedStyle ? window.getComputedStyle(el) : null;
+                  if (st && (st.display === 'none' || st.visibility === 'hidden' || st.opacity === '0')) return false;
+                  var r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+                  return !!(r && (r.width > 0 || r.height > 0));
+                };
+                var hasVisible = function(sel) {
+                  var list = document.querySelectorAll(sel);
+                  for (var i = 0; i < list.length; i++) {
+                    if (isVisible(list[i])) return true;
+                  }
+                  return false;
+                };
+                var hasNavOrSubmitButton = function() {
+                  if (hasVisible('button[type="submit"], input[type="submit"], [role="button"][jsname="OCpkoe"], [role="button"][jsname="M2UYVd"], [role="button"][jsname="eVxbfd"]')) {
+                    return true;
+                  }
+                  var btns = document.querySelectorAll('button, [role="button"]');
+                  for (var i = 0; i < btns.length; i++) {
+                    if (!isVisible(btns[i])) continue;
+                    var txt = (btns[i].innerText || btns[i].textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+                    var aria = (btns[i].getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().toLowerCase();
+                    if (actionLabels.indexOf(txt) !== -1 || actionLabels.indexOf(aria) !== -1) {
+                      return true;
+                    }
+                  }
+                  return false;
+                };
+                var hasAnyPhrase = function(text, list) {
+                  return list.some(function(p) { return text.indexOf(p) !== -1; });
+                };
                 window.__eXambatObserver = setInterval(function() {
                   try {
                     var href = window.location.href || '';
+                    if (document.readyState !== 'complete') {
+                      window.__eXambatDoneStreak = 0;
+                      return;
+                    }
+                    var host = (window.location.hostname || '').toLowerCase();
+                    var path = (window.location.pathname || '').toLowerCase();
+                    while (path.length > 1 && path.charAt(path.length - 1) === '/') {
+                      path = path.slice(0, -1);
+                    }
+                    var isGoogleForms = host === 'docs.google.com' && path.indexOf('/forms/') !== -1;
+                    var isGoogleFormResponse = isGoogleForms && path.endsWith('/formresponse');
                     var bodyTxt = (document.body && document.body.innerText || '').toLowerCase();
-                    var hasSubmitBtn = !!document.querySelector('button[type="submit"], input[type="submit"], [role="button"][aria-label*="Submit"], [role="button"][aria-label*="Kirim"]');
-                    var domDone = !hasSubmitBtn && donePhrases.some(function(p) { return bodyTxt.indexOf(p) !== -1; });
+                    var hasActionBtn = hasNavOrSubmitButton();
+                    var hasActiveInputs = hasVisible(
+                      'textarea, input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]), select, [role="radiogroup"], [role="radio"], [role="checkbox"], [role="listbox"]'
+                    );
+                    var rawDone = false;
+                    if (isGoogleForms) {
+                      var hasActiveGoogleForm = hasVisible('form[action*="formResponse"], form[action*="formresponse"], form [role="listitem"]');
+                      var isClosedOrLocked = hasAnyPhrase(bodyTxt, closedPhrases);
+                      if (!hasActionBtn && !hasActiveInputs && !hasActiveGoogleForm && !isClosedOrLocked) {
+                        var alreadyDone = hasAnyPhrase(bodyTxt, alreadyRespondedPhrases);
+                        var standardDone = hasAnyPhrase(bodyTxt, donePhrases);
+                        var hasConfirmBox = hasVisible('.vHW8K, .freebirdFormviewerViewResponseConfirmationMessage, .freebirdFormviewerViewResponseConfirmContentContainer');
+                        var hasPostLink = hasAnyPhrase(bodyTxt, postSubmitPhrases);
+                        var hasFormHeading = hasVisible('[role="heading"], .F9yp7e, .freebirdFormviewerViewHeaderTitle') && bodyTxt.trim().length > 20;
+                        rawDone = alreadyDone || standardDone || (isGoogleFormResponse && (hasConfirmBox || hasPostLink || hasFormHeading));
+                      }
+                    } else {
+                      rawDone = !hasActionBtn && !hasActiveInputs && hasAnyPhrase(bodyTxt, donePhrases);
+                    }
+                    if (rawDone) {
+                      window.__eXambatDoneStreak = (window.__eXambatDoneStreak || 0) + 1;
+                    } else {
+                      window.__eXambatDoneStreak = 0;
+                    }
+                    var domDone = window.__eXambatDoneStreak >= 2;
                     if (window.eXambatJs && window.eXambatJs.onQuizState) {
                       window.eXambatJs.onQuizState(href, domDone);
                     }
                   } catch (e) {}
-                }, 1500);
+                }, 1000);
               }
             })();
         """.trimIndent()

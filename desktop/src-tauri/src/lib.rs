@@ -12,7 +12,8 @@ use std::sync::Arc;
 use tauri::webview::{ScrollBarStyle, WebviewBuilder};
 use tauri::window::WindowBuilder;
 use tauri::{
-    AppHandle, Emitter, LogicalPosition, LogicalSize, State, Theme, WebviewUrl, WindowEvent,
+    AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, State, Theme, WebviewUrl,
+    WindowEvent,
 };
 
 pub struct AppState {
@@ -88,12 +89,53 @@ fn set_viewport_layout(
     app: AppHandle,
     state: State<'_, AppState>,
     top_inset: Option<f64>,
+    left_inset: Option<f64>,
     right_inset: Option<f64>,
     hide_content: Option<bool>,
 ) {
     state
         .browser
-        .set_layout(&app, top_inset, right_inset, hide_content);
+        .set_layout(&app, top_inset, left_inset, right_inset, hide_content);
+}
+
+#[tauri::command]
+fn win_minimize(app: AppHandle) {
+    if let Some(w) = app.get_window("main") {
+        let _ = w.minimize();
+    }
+}
+
+#[tauri::command]
+fn win_toggle_maximize(app: AppHandle) -> bool {
+    if let Some(w) = app.get_window("main") {
+        let is_max = w.is_maximized().unwrap_or(false);
+        if is_max {
+            let _ = w.unmaximize();
+        } else {
+            let _ = w.maximize();
+        }
+        return w.is_maximized().unwrap_or(!is_max);
+    }
+    false
+}
+
+#[tauri::command]
+fn win_is_maximized(app: AppHandle) -> bool {
+    app.get_window("main")
+        .and_then(|w| w.is_maximized().ok())
+        .unwrap_or(false)
+}
+
+#[tauri::command]
+fn win_close(app: AppHandle) {
+    app.exit(0);
+}
+
+#[tauri::command]
+fn win_start_dragging(app: AppHandle) {
+    if let Some(w) = app.get_window("main") {
+        let _ = w.start_dragging();
+    }
 }
 
 #[tauri::command]
@@ -336,7 +378,8 @@ pub fn run() {
                 .inner_size(init_w, init_h)
                 .min_inner_size(960.0, 620.0)
                 .theme(init_win_theme)
-                .decorations(true)
+                .decorations(false)
+                .shadow(true)
                 .visible(true)
                 .center()
                 .build()?;
@@ -370,10 +413,15 @@ pub fn run() {
             let browser_resize = Arc::clone(&browser);
             let prefs_theme = Arc::clone(&prefs);
             let handle_resize = handle.clone();
+            let win_for_events = main_win.clone();
             main_win.on_window_event(move |event| match event {
                 WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. } => {
                     browser_resize.close_browser_menu(&handle_resize);
                     browser_resize.sync_webviews(&handle_resize);
+                    let _ = handle_resize.emit(
+                        "window-maximized",
+                        win_for_events.is_maximized().unwrap_or(false),
+                    );
                 }
                 WindowEvent::Moved(_) => {
                     browser_resize.close_browser_menu(&handle_resize);
@@ -445,6 +493,11 @@ pub fn run() {
             reload_tab,
             set_tab_zoom,
             set_viewport_layout,
+            win_minimize,
+            win_toggle_maximize,
+            win_is_maximized,
+            win_close,
+            win_start_dragging,
             set_browser_menu_open,
             set_menu_content_height,
             get_prefs_snapshot,

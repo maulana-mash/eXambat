@@ -14,6 +14,7 @@ interface TabInfo {
 interface BrowserSettings {
   themeMode: "light" | "dark" | "system";
   forceDarkWeb: boolean;
+  leftRailCompact: boolean;
   defaultZoom: number;
   showBookmarksBar: boolean;
   searchEngine: "google" | "bing" | "duckduckgo";
@@ -97,8 +98,9 @@ interface ProctorAlert {
 }
 
 const SIDEBAR_WIDTH = 380;
-const BASE_CHROME_HEIGHT = 88;
-const BOOKMARKS_BAR_HEIGHT = 34;
+const LEFT_RAIL_EXPANDED_WIDTH = 216;
+const LEFT_RAIL_COMPACT_WIDTH = 54;
+const BASE_CHROME_HEIGHT = 44;
 const SITE_INFO_HEIGHT = 44;
 
 const IS_MENU_SURFACE = new URLSearchParams(window.location.search).get("surface") === "menu";
@@ -120,6 +122,7 @@ let prefs: PrefsSnapshot = {
   settings: {
     themeMode: "light",
     forceDarkWeb: true,
+    leftRailCompact: false,
     defaultZoom: 1.0,
     showBookmarksBar: true,
     searchEngine: "google",
@@ -143,6 +146,10 @@ let confirmWipeArmed = false;
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
+const topNavToolbar = $<HTMLElement>("topNavToolbar");
+const leftTabsSidebar = $<HTMLElement>("leftTabsSidebar");
+const btnToggleLeftRail = $<HTMLButtonElement>("btnToggleLeftRail");
+const tabCountBadge = $<HTMLSpanElement>("tabCountBadge");
 const tabsContainer = $<HTMLDivElement>("tabsContainer");
 const omniboxForm = $<HTMLFormElement>("omniboxForm");
 const omniboxInput = $<HTMLInputElement>("omniboxInput");
@@ -173,6 +180,11 @@ const btnUseCurrentUrl = $<HTMLButtonElement>("btnUseCurrentUrl");
 const btnToggleSidebar = $<HTMLButtonElement>("btnToggleSidebar");
 const btnBrowserMenu = $<HTMLButtonElement>("btnBrowserMenu");
 const browserMenuPopover = $<HTMLDivElement>("browserMenuPopover");
+const btnWinMinimize = $<HTMLButtonElement>("btnWinMinimize");
+const btnWinMaximize = $<HTMLButtonElement>("btnWinMaximize");
+const iconWinMax = $("iconWinMax");
+const iconWinRestore = $("iconWinRestore");
+const btnWinClose = $<HTMLButtonElement>("btnWinClose");
 
 const menuNewTab = $<HTMLButtonElement>("menuNewTab");
 const menuOpenHistory = $<HTMLButtonElement>("menuOpenHistory");
@@ -277,15 +289,16 @@ const btnCloseProjector = $<HTMLButtonElement>("btnCloseProjector");
 
 async function syncViewportLayout(): Promise<void> {
   if (IS_MENU_SURFACE) return;
-  const topInset =
-    BASE_CHROME_HEIGHT +
-    (prefs.settings.showBookmarksBar ? BOOKMARKS_BAR_HEIGHT : 0) +
-    (siteInfoOpen ? SITE_INFO_HEIGHT : 0);
+  const topInset = BASE_CHROME_HEIGHT + (siteInfoOpen ? SITE_INFO_HEIGHT : 0);
+  const leftInset = prefs.settings.leftRailCompact
+    ? LEFT_RAIL_COMPACT_WIDTH
+    : LEFT_RAIL_EXPANDED_WIDTH;
   const hideContent = projectorMode !== null;
 
   try {
     await invoke("set_viewport_layout", {
       topInset,
+      leftInset,
       rightInset: sidebarVisible ? SIDEBAR_WIDTH : 0,
       hideContent,
     });
@@ -365,6 +378,11 @@ function renderPrefsState(): void {
   applyEffectiveTheme(prefs.effectiveTheme);
 
   const s = prefs.settings;
+  leftTabsSidebar.classList.toggle("is-compact", s.leftRailCompact);
+  btnToggleLeftRail.classList.toggle("is-expanded", !s.leftRailCompact);
+  btnToggleLeftRail.setAttribute("aria-expanded", String(!s.leftRailCompact));
+  btnToggleSidebar.classList.toggle("is-active", sidebarVisible);
+
   bookmarksBar.hidden = !s.showBookmarksBar;
   menuBookmarksStatus.textContent = s.showBookmarksBar ? "Aktif" : "Nonaktif";
   setCheckForceDarkWeb.checked = s.forceDarkWeb;
@@ -643,7 +661,7 @@ function updateSiteInfoUI(activeTab: TabInfo | undefined): void {
 
 function renderTabs(): void {
   tabsContainer.innerHTML = "";
-  tabsContainer.classList.toggle("is-crowded", tabs.length >= 6);
+  tabCountBadge.textContent = String(tabs.length);
   const activeTab = tabs.find((t) => t.active);
 
   for (const tab of tabs) {
@@ -772,6 +790,7 @@ function fillExamFormFromPage(title: string, url: string): void {
     sidebarVisible = true;
     proctorSidebar.classList.remove("collapsed");
     btnToggleSidebar.setAttribute("aria-expanded", "true");
+    btnToggleSidebar.classList.add("is-active");
     void syncViewportLayout();
   }
   selectSidebarTab("session");
@@ -1074,7 +1093,7 @@ function setBrowserMenuOpen(next: boolean): void {
   }
   const rect = btnBrowserMenu.getBoundingClientRect();
   const anchorRight = Math.max(6, Math.round(window.innerWidth - rect.right));
-  const anchorTop = Math.max(44, Math.round(rect.bottom + 4));
+  const anchorTop = Math.max(38, Math.round(rect.bottom + 4));
   void invoke<boolean>("set_browser_menu_open", {
     open: true,
     anchorRight,
@@ -1116,6 +1135,33 @@ async function stepZoom(delta: number | "reset"): Promise<void> {
 // ---------------------------------------------------------------------------
 // Event Wiring
 // ---------------------------------------------------------------------------
+
+function applyWinMaxIcon(isMax: boolean): void {
+  iconWinMax.toggleAttribute("hidden", isMax);
+  iconWinRestore.toggleAttribute("hidden", !isMax);
+  btnWinMaximize.setAttribute("aria-label", isMax ? "Restore" : "Maximize");
+}
+
+btnToggleLeftRail.addEventListener("click", () => {
+  void saveSettingsPatch({ leftRailCompact: !prefs.settings.leftRailCompact });
+});
+
+topNavToolbar.addEventListener("mousedown", (e) => {
+  if (IS_MENU_SURFACE || e.button !== 0) return;
+  const target = e.target as HTMLElement | null;
+  if (target?.closest("button, input, select, a, form")) return;
+  if (e.detail === 2) {
+    void invoke<boolean>("win_toggle_maximize").then(applyWinMaxIcon);
+  } else {
+    void invoke("win_start_dragging");
+  }
+});
+
+btnWinMinimize.addEventListener("click", () => void invoke("win_minimize"));
+btnWinMaximize.addEventListener("click", () => {
+  void invoke<boolean>("win_toggle_maximize").then(applyWinMaxIcon);
+});
+btnWinClose.addEventListener("click", () => void invoke("win_close"));
 
 btnNewTab.addEventListener("click", () => {
   void invoke("create_tab", { url: "cbt://home", activate: true });
@@ -1161,6 +1207,8 @@ btnUseCurrentUrl.addEventListener("click", () => {
   const activeTab = tabs.find((t) => t.active);
   if (!activeTab || activeTab.isInternal) return;
   fillExamFormFromPage(activeTab.title, activeTab.url);
+  btnUseCurrentUrl.classList.add("is-accent-flash");
+  setTimeout(() => btnUseCurrentUrl.classList.remove("is-accent-flash"), 550);
 });
 
 document.querySelectorAll<HTMLButtonElement>("[data-open-url]").forEach((btn) => {
@@ -1174,6 +1222,7 @@ btnToggleSidebar.addEventListener("click", () => {
   sidebarVisible = !sidebarVisible;
   proctorSidebar.classList.toggle("collapsed", !sidebarVisible);
   btnToggleSidebar.setAttribute("aria-expanded", String(sidebarVisible));
+  btnToggleSidebar.classList.toggle("is-active", sidebarVisible);
   void syncViewportLayout();
 });
 
@@ -1579,6 +1628,10 @@ async function init(): Promise<void> {
     applyBrowserMenuButtonState(event.payload);
   });
 
+  await listen<boolean>("window-maximized", (event) => {
+    applyWinMaxIcon(event.payload);
+  });
+
   await listen<PrefsSnapshot>("prefs-updated", (event) => {
     prefs = event.payload;
     renderPrefsState();
@@ -1634,6 +1687,7 @@ async function init(): Promise<void> {
   snapshot = await invoke<SessionSnapshot>("get_session_snapshot");
   renderTabs();
   renderSessionAndRoster();
+  applyWinMaxIcon(await invoke<boolean>("win_is_maximized"));
   await syncViewportLayout();
 }
 
